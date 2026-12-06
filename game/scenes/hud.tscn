@@ -12,7 +12,7 @@ offset_right = 240.0
 offset_bottom = 46.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 24
-text = "প্রাণ: 100"
+text = "Health: 100"
 
 [node name="ScoreLabel" type="Label" parent="."]
 visible = false
@@ -24,7 +24,7 @@ offset_right = 160.0
 offset_bottom = 44.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 26
-text = "নীল 0 — 0 লাল"
+text = "Blue 0 — 0 Red"
 horizontal_alignment = 1
 
 [node name="TimerLabel" type="Label" parent="."]
@@ -120,7 +120,7 @@ offset_right = 140.0
 offset_bottom = -158.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 24
-text = "রিলোড হচ্ছে…"
+text = "Reloading…"
 horizontal_alignment = 1
 
 [node name="EndPanel" type="CenterContainer" parent="."]
@@ -133,13 +133,13 @@ theme_override_constants/separation = 16
 
 [node name="ResultLabel" type="Label" parent="EndPanel/VBox"]
 theme_override_font_sizes/font_size = 32
-text = "ম্যাচ শেষ"
+text = "Match Over"
 horizontal_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="EndPanel/VBox"]
 theme_override_font_sizes/font_size = 24
-text = "আবার খেলুন"
+text = "Play Again"
 
 [node name="MenuButton" type="Button" parent="EndPanel/VBox"]
 theme_override_font_sizes/font_size = 24
-text = "মেনুতে ফিরুন"
+text = "Back to Menu"

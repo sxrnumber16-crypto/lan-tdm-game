@@ -1,6 +1,7 @@
-[gd_scene load_steps=82 format=3]
+[gd_scene load_steps=83 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/practice_target.tscn" id="1_target"]
+[ext_resource type="Script" path="res://scripts/arena_signs.gd" id="2_signs"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_1"]
 albedo_color = Color(0.32, 0.42, 0.2, 1)
@@ -263,6 +264,7 @@ size = Vector3(0.06, 0.45, 0.45)
 size = Vector3(5, 0.06, 5)
 
 [node name="VillageArena" type="Node3D"]
+script = ExtResource("2_signs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_20")
@@ -1315,7 +1317,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 1.55, 6)
 
 [node name="Sign" type="Label3D" parent="PracticeRanges/RangeEast"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2.4, 0)
-text = "অনুশীলনের লক্ষ্য"
+text = "Practice Target"
 font_size = 96
 billboard = 1
 
@@ -1332,7 +1334,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 1.55, 6)
 
 [node name="Sign" type="Label3D" parent="PracticeRanges/RangeWest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2.4, 0)
-text = "অনুশীলনের লক্ষ্য"
+text = "Practice Target"
 font_size = 96
 billboard = 1
 
@@ -1378,13 +1380,13 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, 0.1, -20)
 
 [node name="SignA" type="Label3D" parent="SpawnPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 22.5)
-text = "দল ক"
+text = "Team A"
 font_size = 96
 billboard = 1
 
 [node name="SignB" type="Label3D" parent="SpawnPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -22.5)
-text = "দল খ"
+text = "Team B"
 font_size = 96
 billboard = 1
 

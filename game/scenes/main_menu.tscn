@@ -1,6 +1,39 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/menu_bg.webp" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+bg_color = Color(0.13, 0.16, 0.2, 0.92)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 16.0
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+bg_color = Color(0.23, 0.29, 0.37, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 16.0
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+bg_color = Color(0.85, 0.45, 0.08, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 16.0
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="BtnFocus"]
+
+[sub_resource type="StyleBoxFlat" id="LanPanelStyle"]
+bg_color = Color(0.05, 0.07, 0.1, 0.88)
 
 [node name="MainMenu" type="Control"]
 anchors_preset = 15
@@ -9,6 +42,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+
+[node name="BgImage" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
 
 [node name="Center" type="CenterContainer" parent="."]
 anchors_preset = 15
@@ -21,23 +74,77 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Center/VBox"]
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 96
 text = "LAN TDM"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/VBox"]
-text = "প্র্যাকটিস ও টিম ডেথম্যাচ — অফলাইন ল্যানে বন্ধুদের সাথে"
+theme_override_colors/font_color = Color(0.9, 0.93, 0.97, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "First-Person Shooter — Offline LAN Team Deathmatch"
 horizontal_alignment = 1
 
 [node name="PracticeButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(320, 56)
-theme_override_font_sizes/font_size = 24
-text = "প্র্যাকটিস"
+custom_minimum_size = Vector2(420, 64)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Practice"
 
 [node name="TdmButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(320, 56)
-theme_override_font_sizes/font_size = 24
-text = "টিম ডেথম্যাচ"
+custom_minimum_size = Vector2(420, 64)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Team Deathmatch"
+
+[node name="LanguageButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "বাংলা"
+
+[node name="VersionLabel" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -40.0
+offset_right = 140.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "v0.1.1"
 
 [node name="LanPanel" type="PanelContainer" parent="."]
 visible = false
@@ -46,43 +153,96 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("LanPanelStyle")
 
 [node name="VBox" type="VBoxContainer" parent="LanPanel"]
 theme_override_constants/separation = 12
 
 [node name="LanTitle" type="Label" parent="LanPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 36
-text = "টিম ডেথম্যাচ — ল্যান"
+text = "Team Deathmatch — LAN"
 horizontal_alignment = 1
 
 [node name="IpHintLabel" type="Label" parent="LanPanel/VBox"]
-text = "তোমার IP: —"
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.93, 0.97, 1)
+theme_override_font_sizes/font_size = 20
+text = "Your IP: —"
 horizontal_alignment = 1
 
 [node name="IpEdit" type="LineEdit" parent="LanPanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
-placeholder_text = "হোস্টের IP, যেমন 192.168.1.5"
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 52)
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Host IP, e.g. 192.168.1.5"
 
 [node name="HostButton" type="Button" parent="LanPanel/VBox"]
-custom_minimum_size = Vector2(320, 56)
-theme_override_font_sizes/font_size = 24
-text = "রুম খোলো (হোস্ট)"
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 64)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Host Room"
 
 [node name="JoinButton" type="Button" parent="LanPanel/VBox"]
-custom_minimum_size = Vector2(320, 56)
-theme_override_font_sizes/font_size = 24
-text = "রুমে যোগ দাও"
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 64)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Join Room"
 
 [node name="OfflineButton" type="Button" parent="LanPanel/VBox"]
-custom_minimum_size = Vector2(320, 56)
-theme_override_font_sizes/font_size = 24
-text = "অফলাইনে খেলো (বটদের সাথে)"
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 64)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Play Offline (with Bots)"
 
 [node name="BackButton" type="Button" parent="LanPanel/VBox"]
-custom_minimum_size = Vector2(320, 48)
-theme_override_font_sizes/font_size = 20
-text = "ফিরে যাও"
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 56)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Back"
 
 [node name="StatusLabel" type="Label" parent="LanPanel/VBox"]
-text = ""
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1

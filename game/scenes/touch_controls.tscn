@@ -56,7 +56,7 @@ offset_top = -280.0
 offset_right = -40.0
 offset_bottom = -160.0
 theme_override_font_sizes/font_size = 22
-text = "গুলি"
+text = "Fire"
 
 [node name="JumpButton" type="Button" parent="Buttons"]
 anchor_left = 1.0
@@ -68,7 +68,7 @@ offset_top = -160.0
 offset_right = -190.0
 offset_bottom = -60.0
 theme_override_font_sizes/font_size = 20
-text = "লাফ"
+text = "Jump"
 
 [node name="ReloadButton" type="Button" parent="Buttons"]
 anchor_left = 1.0
@@ -80,7 +80,7 @@ offset_top = -420.0
 offset_right = -70.0
 offset_bottom = -330.0
 theme_override_font_sizes/font_size = 18
-text = "রিলোড"
+text = "Reload"
 
 [node name="SwitchButton" type="Button" parent="Buttons"]
 anchor_left = 1.0
@@ -92,4 +92,4 @@ offset_top = -290.0
 offset_right = -190.0
 offset_bottom = -200.0
 theme_override_font_sizes/font_size = 18
-text = "অস্ত্র"
+text = "Switch"
