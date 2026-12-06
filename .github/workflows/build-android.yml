@@ -21,11 +21,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # NOTE: android-actions/setup-android@v3 fails on current runners —
+      # it runs `sdkmanager tools` and the legacy "tools" package no longer
+      # exists (build #1 failed there, 2026-12-06). ubuntu-latest already
+      # ships an Android SDK + cmdline-tools, so install packages directly.
       - name: Install Android SDK platform 34 + build-tools
         run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Download Godot headless + export templates
