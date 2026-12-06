@@ -33,6 +33,10 @@ var _trigger_held := false
 var _owner_player: Node3D
 var _camera: Camera3D
 var _muzzle: Node3D
+## ক্যামেরার নিচের WeaponView নোড — তার সন্তানরা (Gun_rifle ইত্যাদি)
+## আসল বন্দুকের মডেল; কোনটা দেখা যাবে তা এখান থেকে বদলানো হয়।
+var _weapon_view: Node3D
+var _view_prepared := false
 
 @onready var shot_sound: AudioStreamPlayer3D = $ShotSound
 @onready var reload_sound: AudioStreamPlayer3D = $ReloadSound
@@ -50,6 +54,7 @@ func setup(owner_player: Node3D, camera: Camera3D, muzzle: Node3D) -> void:
 	_magazine = current_weapon().magazine_size
 	weapon_changed.emit(current_weapon().display_name)
 	ammo_changed.emit(_magazine, current_weapon().magazine_size)
+	_update_weapon_view()
 
 
 func current_weapon() -> WeaponData:
@@ -113,6 +118,7 @@ func select_weapon(index: int) -> void:
 	_cooldown = 0.25
 	weapon_changed.emit(current_weapon().display_name)
 	ammo_changed.emit(_magazine, current_weapon().magazine_size)
+	_update_weapon_view()
 
 
 ## পরের অস্ত্রে যাওয়া (চক্রাকারে)। রিলোড চললে তা বাতিল হয়।
@@ -311,6 +317,42 @@ func _spawn_tracer(to_position: Vector3) -> void:
 	line.mesh = immediate
 	get_tree().current_scene.add_child(line)
 	get_tree().create_timer(0.05).timeout.connect(line.queue_free)
+
+
+## হাতে থাকা অস্ত্রের মডেলটাই শুধু দেখানো — বাকিগুলো লুকানো।
+## মডেলগুলো WeaponView-র সন্তান, নাম "Gun_" + weapon_id (scenes-এ বসানো)।
+func _update_weapon_view() -> void:
+	if _weapon_view == null:
+		_weapon_view = get_parent().get_node_or_null("WeaponView") as Node3D
+	if _weapon_view == null or _weapons.is_empty():
+		return
+	if not _view_prepared:
+		_view_prepared = true
+		_prepare_view_models(_weapon_view)
+	var current_node := "Gun_" + current_weapon().weapon_id
+	for child in _weapon_view.get_children():
+		(child as Node3D).visible = child.name == current_node
+
+
+## বন্দুকের মডেলগুলোর রঙ একটু গাঢ় ধাতব করা (Kenney Blaster Kit-এর
+## উজ্জ্বল খেলনা-রঙ যেন সামরিক বন্দুকের মতো লাগে) — একবারই করা হয়।
+## তৈরি গানমেটাল ম্যাটেরিয়ালটাই (একই colormap টেক্সচার, গাঢ় রঙ)
+## প্রতিটা মডেল-অংশের ওপর বসানো হয়; সব অংশই এক-সারফেসের।
+const GUNMETAL_MATERIAL := preload("res://assets/models/guns/gunmetal_material.tres")
+
+
+func _prepare_view_models(view: Node3D) -> void:
+	var stack: Array[Node] = []
+	for c in view.get_children():
+		stack.append(c)
+	while not stack.is_empty():
+		var node := stack.pop_back() as Node
+		for c in node.get_children():
+			stack.append(c)
+		var mi := node as MeshInstance3D
+		if mi == null:
+			continue
+		mi.set_surface_override_material(0, GUNMETAL_MATERIAL)
 
 
 func _play(player: AudioStreamPlayer3D) -> void:

@@ -230,7 +230,12 @@ func _start_match() -> void:
 
 
 ## যোদ্ধার শরীরের রং দলের রং করা — দূর থেকে কে কোন দলের, বোঝা যায়।
+## চরিত্র-মডেল থাকলে তার torso-তে দলের রঙের জার্সি বসে; নইলে আগের
+## মতো পুরো Body-র ম্যাটেরিয়ালে রং (শুধু দেখানোর দিকের বদল)।
 func _paint_team_color(fighter, team_id: int) -> void:
+	var model: Node = fighter.get_node_or_null("Body/CharacterModel")
+	if model != null and model.has_method("set_team_color"):
+		model.set_team_color(TeamIdentity.team_color(team_id))
 	var body := fighter.get_node_or_null("Body") as MeshInstance3D
 	if body == null:
 		return
