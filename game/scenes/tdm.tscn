@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+
+[ext_resource type="PackedScene" path="res://scenes/touch_controls.tscn" id="2"]
+
+[ext_resource type="PackedScene" path="res://scenes/village_arena.tscn" id="3"]
+
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4"]
+
+[ext_resource type="Script" path="res://scripts/tdm_rules.gd" id="5"]
+
+[node name="Tdm" type="Node3D"]
+
+[node name="VillageArena" parent="." instance=ExtResource("3")]
+
+[node name="Player" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 20)
+
+[node name="TouchControls" parent="." instance=ExtResource("2")]
+player_path = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("4")]
+player_path = NodePath("../Player")
+tdm_rules_path = NodePath("../TdmRules")
+
+[node name="TdmRules" type="Node3D" parent="."]
+script = ExtResource("5")
+player_path = NodePath("../Player")
+arena_path = NodePath("../VillageArena")
+touch_path = NodePath("../TouchControls")
+hud_path = NodePath("../HUD")

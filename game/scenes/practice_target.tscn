@@ -1,0 +1,63 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/practice_target.gd" id="1"]
+
+[ext_resource type="Script" path="res://scripts/health.gd" id="2"]
+
+[sub_resource type="BoxMesh" id="PostMesh"]
+size = Vector3(0.15, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="PostShape"]
+size = Vector3(0.15, 1.2, 0.15)
+
+[sub_resource type="BoxMesh" id="BoardMesh"]
+size = Vector3(0.12, 0.95, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoardShape"]
+size = Vector3(0.12, 0.95, 0.95)
+
+[sub_resource type="BoxMesh" id="BullMesh"]
+size = Vector3(0.06, 0.45, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_color = Color(0.45, 0.33, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatWhite"]
+albedo_color = Color(0.9, 0.9, 0.88, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatRed"]
+albedo_color = Color(0.75, 0.12, 0.1, 1)
+
+[node name="PracticeTarget" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="PostMesh" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("PostMesh")
+surface_material_override/0 = SubResource("MatWood")
+
+[node name="BoardMesh" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("BoardMesh")
+surface_material_override/0 = SubResource("MatWhite")
+
+[node name="BullMesh" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 1.55, 0)
+mesh = SubResource("BullMesh")
+surface_material_override/0 = SubResource("MatRed")
+
+[node name="PostShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("PostShape")
+
+[node name="BoardShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoardShape")
+
+[node name="Health" type="Node" parent="."]
+max_health = 30.0
+script = ExtResource("2")
