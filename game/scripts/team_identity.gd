@@ -15,8 +15,8 @@ const TEAM_B := 1
 
 static func team_name(id: int) -> String:
 	if id == TEAM_B:
-		return "লাল দল"
-	return "নীল দল"
+		return L10n.t("team_red")
+	return L10n.t("team_blue")
 
 
 static func team_color(id: int) -> Color:

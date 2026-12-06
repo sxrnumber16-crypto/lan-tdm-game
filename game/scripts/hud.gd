@@ -17,6 +17,13 @@ extends CanvasLayer
 
 var _hitmarker_timer := 0.0
 var _killfeed_timer := 0.0
+## ভাষা বদলালে লেখা আবার বসাতে শেষ মানগুলো মনে রাখা হয়।
+var _last_health_current := 100.0
+var _last_health_max := 100.0
+var _last_score_a := 0
+var _last_score_b := 0
+var _last_winner := -1
+var _match_over := false
 ## এখন কোন খেলোয়াড়ের প্রাণ/অস্ত্র দেখানো হচ্ছে (ল্যানে বাঁধা বদলায়)।
 var _bound_player: Node = null
 
@@ -27,7 +34,7 @@ var _bound_player: Node = null
 @onready var hitmarker_label: Label = $HitmarkerLabel
 @onready var score_label: Label = $ScoreLabel
 @onready var timer_label: Label = $TimerLabel
-@onready var killfeed_label: Label = $KillfeedLabel
+@onready var killfeed_label: Label = $KillFeedLabel
 @onready var end_panel: CenterContainer = $EndPanel
 @onready var result_label: Label = $EndPanel/VBox/ResultLabel
 @onready var play_again_button: Button = $EndPanel/VBox/PlayAgainButton
@@ -37,6 +44,8 @@ var _bound_player: Node = null
 func _ready() -> void:
 	hitmarker_label.visible = false
 	reload_label.visible = false
+	L10n.language_changed.connect(_apply_texts)
+	_apply_texts()
 
 	var player := get_node_or_null(player_path)
 	if player == null:
@@ -124,8 +133,41 @@ func _process(delta: float) -> void:
 			killfeed_label.visible = false
 
 
+## সব লেখা বর্তমান ভাষায় বসানো (scripts/l10n.gd) — শুরুতে একবার,
+## আর ভাষা বদলালেই আবার। যেসব লেখায় চলমান মান থাকে (প্রাণ/স্কোর/
+## ফল), সেগুলো শেষ মান দিয়ে আবার আঁকা হয়।
+func _apply_texts() -> void:
+	reload_label.text = L10n.t("reloading")
+	play_again_button.text = L10n.t("play_again")
+	menu_button.text = L10n.t("back_to_menu")
+	_render_health()
+	_render_score()
+	_render_result()
+
+
+func _render_health() -> void:
+	health_label.text = L10n.t("health") % int(round(_last_health_current))
+
+
+func _render_score() -> void:
+	score_label.text = L10n.t("score") % [_last_score_a, _last_score_b]
+
+
+func _render_result() -> void:
+	if not _match_over:
+		result_label.text = L10n.t("match_over")
+	elif _last_winner == 0:
+		result_label.text = L10n.t("result_blue_wins")
+	elif _last_winner == 1:
+		result_label.text = L10n.t("result_red_wins")
+	else:
+		result_label.text = L10n.t("result_draw")
+
+
 func _on_health_changed(current: float, maximum: float) -> void:
-	health_label.text = "প্রাণ: %d" % int(round(current))
+	_last_health_current = current
+	_last_health_max = maximum
+	_render_health()
 	if current <= maximum * 0.3:
 		health_label.add_theme_color_override("font_color", Color(0.95, 0.3, 0.25))
 	else:
@@ -163,7 +205,9 @@ func _on_hit_dealt(killed: bool) -> void:
 
 
 func _on_score_changed(score_a: int, score_b: int) -> void:
-	score_label.text = "নীল %d — %d লাল" % [score_a, score_b]
+	_last_score_a = score_a
+	_last_score_b = score_b
+	_render_score()
 
 
 func _on_time_changed(time_left: float) -> void:
@@ -178,12 +222,9 @@ func _on_kill_scored(killer_name: String, victim_name: String, _killer_team: int
 
 
 func _on_match_ended(winner_team: int) -> void:
-	if winner_team == 0:
-		result_label.text = "নীল দল জিতেছে!"
-	elif winner_team == 1:
-		result_label.text = "লাল দল জিতেছে!"
-	else:
-		result_label.text = "ড্র!"
+	_match_over = true
+	_last_winner = winner_team
+	_render_result()
 	end_panel.visible = true
 
 

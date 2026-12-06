@@ -32,11 +32,21 @@ var _knob_home := Vector2.ZERO
 func _ready() -> void:
 	_knob_home = joystick_knob.position
 	_bind_from_path()
+	L10n.language_changed.connect(_apply_texts)
+	_apply_texts()
 	fire_button.button_down.connect(_on_fire_button_down)
 	fire_button.button_up.connect(_on_fire_button_up)
 	jump_button.pressed.connect(_on_jump_button_pressed)
 	reload_button.pressed.connect(_on_reload_button_pressed)
 	switch_button.pressed.connect(_on_switch_button_pressed)
+
+
+## বোতামের লেখা বর্তমান ভাষায় বসানো (scripts/l10n.gd)।
+func _apply_texts() -> void:
+	fire_button.text = L10n.t("fire")
+	jump_button.text = L10n.t("jump")
+	reload_button.text = L10n.t("reload")
+	switch_button.text = L10n.t("switch_weapon")
 
 
 func _bind_from_path() -> void:

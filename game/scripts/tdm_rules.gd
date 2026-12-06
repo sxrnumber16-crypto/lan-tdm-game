@@ -65,7 +65,7 @@ func _ready() -> void:
 	if player == null:
 		push_error("TdmRules: player_path-তে প্লেয়ার পাওয়া যায়নি (%s)" % player_path)
 		return
-	_register_fighter(player, TeamIdentity.TEAM_A, "তুমি", 0)
+	_register_fighter(player, TeamIdentity.TEAM_A, L10n.t("name_you"), 0)
 	player.set_meta("tdm_spawn_index", 0)
 	_spawn_bots()
 	_start_match()
@@ -96,7 +96,7 @@ func _ready_lan() -> void:
 ## হোস্টের নিজের খেলোয়াড় — নীল দলের ০ নম্বর জন্মের জায়গায়।
 func _spawn_lan_host_player() -> void:
 	var peer_id := multiplayer.get_unique_id()
-	var fighter := _spawn_network_player(peer_id, TeamIdentity.TEAM_A, "হোস্ট", 0, 0)
+	var fighter := _spawn_network_player(peer_id, TeamIdentity.TEAM_A, L10n.t("name_host"), 0, 0)
 	_bind_local_player(fighter)
 
 
@@ -190,8 +190,12 @@ func _spawn_bots() -> void:
 	if bot_scene == null:
 		push_error("TdmRules: bot সিন লোড হয়নি (%s)" % BOT_SCENE_PATH)
 		return
-	var bot_names_a := ["বট ক১", "বট ক২", "বট ক৩"]
-	var bot_names_b := ["বট ল১", "বট ল২", "বট ল৩", "বট ল৪"]
+	var bot_names_a: Array[String] = []
+	var bot_names_b: Array[String] = []
+	for i in 3:
+		bot_names_a.append(L10n.t("bot_a") % (i + 1))
+	for i in 4:
+		bot_names_b.append(L10n.t("bot_b") % (i + 1))
 	for i in BOTS_PER_TEAM:
 		_spawn_one_bot(bot_scene, TeamIdentity.TEAM_A, bot_names_a[i], i + 1, (i + 1) % 4)
 	for i in 4:
@@ -388,7 +392,7 @@ func _assign_and_spawn_player(peer_id: int) -> void:
 	var count_b := _human_count(TeamIdentity.TEAM_B)
 	var team_id := TeamIdentity.TEAM_A if count_a <= count_b else TeamIdentity.TEAM_B
 	var spawn_index := _human_count(team_id)
-	var display_name := "খেলোয়াড় %d" % peer_id
+	var display_name := L10n.t("name_player") % peer_id
 	_spawn_network_player(peer_id, team_id, display_name, spawn_index, 0)
 	# নতুন খেলোয়াড় ঠিক যে জন্মের জায়গাটা নিল, সেই জায়গার বটটাই সরে।
 	var removed_bot := _remove_one_bot(team_id, spawn_index)
@@ -422,7 +426,7 @@ func _on_lan_peer_disconnected(peer_id: int) -> void:
 	# চলে যাওয়া খেলোয়াড়ের জন্মের জায়গায় আবার বট বসে।
 	var bot_scene := load(BOT_SCENE_PATH) as PackedScene
 	if bot_scene != null:
-		var bot_name := "বট ক%d" % (freed_index + 1) if team_id == TeamIdentity.TEAM_A else "বট ল%d" % (freed_index + 1)
+		var bot_name := L10n.t("bot_a") % (freed_index + 1) if team_id == TeamIdentity.TEAM_A else L10n.t("bot_b") % (freed_index + 1)
 		_spawn_one_bot(bot_scene, team_id, bot_name, freed_index, 0)
 
 

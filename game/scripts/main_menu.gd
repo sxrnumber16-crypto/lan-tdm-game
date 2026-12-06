@@ -13,9 +13,12 @@ const PRACTICE_SCENE := "res://scenes/practice.tscn"
 const TDM_SCENE := "res://scenes/tdm.tscn"
 
 @onready var menu_box: VBoxContainer = $Center/VBox
+@onready var subtitle_label: Label = $Center/VBox/Subtitle
 @onready var practice_button: Button = $Center/VBox/PracticeButton
 @onready var tdm_button: Button = $Center/VBox/TdmButton
+@onready var language_button: Button = $LanguageButton
 @onready var lan_panel: PanelContainer = $LanPanel
+@onready var lan_title_label: Label = $LanPanel/VBox/LanTitle
 @onready var ip_edit: LineEdit = $LanPanel/VBox/IpEdit
 @onready var ip_hint_label: Label = $LanPanel/VBox/IpHintLabel
 @onready var host_button: Button = $LanPanel/VBox/HostButton
@@ -38,8 +41,32 @@ func _ready() -> void:
 	back_button.pressed.connect(_on_back_pressed)
 	LanManager.connected_to_server.connect(_on_connected_to_server)
 	LanManager.connection_failed.connect(_on_connection_failed)
+	language_button.pressed.connect(_on_language_pressed)
+	L10n.language_changed.connect(_apply_texts)
+	_apply_texts()
 	practice_button.grab_focus()
 	_show_menu()
+
+
+## সব লেখা বর্তমান ভাষায় বসানো (scripts/l10n.gd) — শুরুতে একবার,
+## আর ভাষা বদলালেই আবার। শিরোনাম "LAN TDM" দুই ভাষাতেই এক।
+func _apply_texts() -> void:
+	subtitle_label.text = L10n.t("subtitle")
+	practice_button.text = L10n.t("practice")
+	tdm_button.text = L10n.t("team_deathmatch")
+	language_button.text = L10n.toggle_button_text()
+	lan_title_label.text = L10n.t("lan_title")
+	ip_edit.placeholder_text = L10n.t("ip_placeholder")
+	host_button.text = L10n.t("host_room")
+	join_button.text = L10n.t("join_room")
+	offline_button.text = L10n.t("play_offline")
+	back_button.text = L10n.t("back")
+	if lan_panel.visible:
+		ip_hint_label.text = L10n.t("ip_hint") % LanManager.get_local_ip()
+
+
+func _on_language_pressed() -> void:
+	L10n.toggle_language()
 
 
 func _show_menu() -> void:
@@ -51,7 +78,7 @@ func _show_menu() -> void:
 func _show_lan_panel() -> void:
 	menu_box.visible = false
 	lan_panel.visible = true
-	ip_hint_label.text = "তোমার IP: %s — হোস্ট হলে বন্ধুদের এটা দাও" % LanManager.get_local_ip()
+	ip_hint_label.text = L10n.t("ip_hint") % LanManager.get_local_ip()
 	status_label.text = ""
 	_join_pending = false
 	host_button.grab_focus()
@@ -77,7 +104,7 @@ func _on_offline_pressed() -> void:
 func _on_host_pressed() -> void:
 	var err := LanManager.host_game()
 	if err != OK:
-		status_label.text = "রুম খোলা যায়নি — আবার চেষ্টা করো"
+		status_label.text = L10n.t("status_host_failed")
 		return
 	_change_scene(TDM_SCENE)
 
@@ -85,14 +112,14 @@ func _on_host_pressed() -> void:
 func _on_join_pressed() -> void:
 	var address := ip_edit.text.strip_edges()
 	if address == "":
-		status_label.text = "আগে হোস্টের IP লেখো"
+		status_label.text = L10n.t("status_enter_ip")
 		return
 	var err := LanManager.join_game(address)
 	if err != OK:
-		status_label.text = "যোগ দেওয়া যায়নি — IP দেখে আবার চেষ্টা করো"
+		status_label.text = L10n.t("status_join_failed")
 		return
 	_join_pending = true
-	status_label.text = "যোগ দিচ্ছি…"
+	status_label.text = L10n.t("status_joining")
 
 
 func _on_connected_to_server() -> void:
@@ -106,7 +133,7 @@ func _on_connection_failed() -> void:
 	if not _join_pending:
 		return
 	_join_pending = false
-	status_label.text = "যোগ দেওয়া যায়নি — হোস্টের ফোনে রুম খোলা আছে কিনা আর IP ঠিক আছে কিনা দেখো"
+	status_label.text = L10n.t("status_connection_failed")
 
 
 func _change_scene(path: String) -> void:

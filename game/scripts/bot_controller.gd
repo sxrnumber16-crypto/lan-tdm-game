@@ -99,7 +99,7 @@ func get_team_id() -> int:
 func get_display_name() -> String:
 	var team := get_node_or_null("Team") as TeamIdentity
 	if team == null or team.display_name == "":
-		return "বট"
+		return L10n.t("bot_fallback")
 	return team.display_name
 
 
