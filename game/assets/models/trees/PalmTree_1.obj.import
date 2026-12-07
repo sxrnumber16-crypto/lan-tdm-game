@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://t6uauhhukon0"
+path="res://.godot/imported/PalmTree_1.obj-d6e41e9acd418df96127c1181e5b0ed1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/PalmTree_1.obj-d6e41e9acd418df96127c1181e5b0ed1.mesh"]
+
+source_file="res://assets/models/trees/PalmTree_1.obj"
+dest_files=["res://.godot/imported/PalmTree_1.obj-d6e41e9acd418df96127c1181e5b0ed1.mesh", "res://.godot/imported/PalmTree_1.obj-d6e41e9acd418df96127c1181e5b0ed1.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
