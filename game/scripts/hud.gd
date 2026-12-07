@@ -24,6 +24,9 @@ var _last_score_a := 0
 var _last_score_b := 0
 var _last_winner := -1
 var _match_over := false
+## অস্ত্রের নাম ভাষা অনুযায়ী দেখাতে শেষ অস্ত্রের আইডি ও (ফলব্যাক) নাম।
+var _last_weapon_id := ""
+var _last_weapon_name := ""
 ## এখন কোন খেলোয়াড়ের প্রাণ/অস্ত্র দেখানো হচ্ছে (ল্যানে বাঁধা বদলায়)।
 var _bound_player: Node = null
 
@@ -143,6 +146,7 @@ func _apply_texts() -> void:
 	_render_health()
 	_render_score()
 	_render_result()
+	_render_weapon()
 
 
 func _render_health() -> void:
@@ -175,7 +179,26 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 
 func _on_weapon_changed(display_name: String) -> void:
-	weapon_label.text = display_name
+	_last_weapon_name = display_name
+	_refresh_weapon_id()
+	_render_weapon()
+
+
+## বাঁধা খেলোয়াড়ের WeaponManager থেকে বর্তমান অস্ত্রের আইডি নেওয়া —
+## নামটা ভাষা অনুযায়ী L10n থেকে দেখানোর জন্য আইডিই আসল চাবি।
+func _refresh_weapon_id() -> void:
+	if _bound_player == null or not is_instance_valid(_bound_player):
+		return
+	var weapons := _bound_player.get_node_or_null("Head/Camera3D/WeaponManager") as WeaponManager
+	if weapons != null and weapons.current_weapon() != null:
+		_last_weapon_id = weapons.current_weapon().weapon_id
+
+
+func _render_weapon() -> void:
+	if _last_weapon_id != "":
+		weapon_label.text = L10n.t("weapon_" + _last_weapon_id)
+	else:
+		weapon_label.text = _last_weapon_name
 
 
 func _on_ammo_changed(magazine: int, _magazine_size: int) -> void:

@@ -59,6 +59,10 @@ const STRINGS := {
 		"sign_practice_target": "Practice Target",
 		"sign_team_a": "Team A",
 		"sign_team_b": "Team B",
+		"weapon_rifle": "Rifle",
+		"weapon_smg": "SMG",
+		"weapon_shotgun": "Shotgun",
+		"weapon_sniper": "Sniper",
 	},
 	"bn": {
 		"subtitle": "ফার্স্ট-পারসন শুটার — অফলাইন ল্যানে টিম ডেথম্যাচ",
@@ -100,6 +104,10 @@ const STRINGS := {
 		"sign_practice_target": "অনুশীলনের লক্ষ্য",
 		"sign_team_a": "দল ক",
 		"sign_team_b": "দল খ",
+		"weapon_rifle": "রাইফেল",
+		"weapon_smg": "এসএমজি",
+		"weapon_shotgun": "শটগান",
+		"weapon_sniper": "স্নাইপার",
 	},
 }
 
