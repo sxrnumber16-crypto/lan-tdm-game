@@ -115,6 +115,23 @@ theme_override_styles/pressed = SubResource("BtnPressed")
 theme_override_styles/focus = SubResource("BtnFocus")
 text = "Team Deathmatch"
 
+[node name="GraphicsButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -392.0
+offset_top = 16.0
+offset_right = -144.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/focus = SubResource("BtnFocus")
+text = "Graphics: High"
+
 [node name="LanguageButton" type="Button" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
@@ -144,7 +161,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 16
-text = "v0.1.1"
+text = "v0.2.3"
 
 [node name="LanPanel" type="PanelContainer" parent="."]
 visible = false
