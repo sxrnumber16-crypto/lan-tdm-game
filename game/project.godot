@@ -5,13 +5,6 @@
 ; Format:
 ;   [section] ; section goes between []
 ;   param=value ; assign values to parameters
-;
-; LAN TDM — কাজের নাম। চূড়ান্ত নাম সালমান ঠিক করবেন।
-; শুধু মোবাইলের জন্য (অ্যান্ড্রয়েড)। কোনো ডেস্কটপ/উইন্ডোজ সংস্করণ নেই।
-; কন্ট্রোল সম্পূর্ণ টাচ-ভিত্তিক, তাই এখানে কোনো কিবোর্ড/মাউস ইনপুট ম্যাপ নেই —
-; টাচ কন্ট্রোলের জন্য দেখো scenes/touch_controls.tscn ও scripts/touch_controls.gd।
-; Godot 4.x প্রজেক্ট। এই ফাইল হাতে লেখা হয়েছে (এই মেশিনে Godot নেই),
-; প্রথমবার এডিটরে খুললে Godot নিজে ফাইলটি যাচাই/আপডেট করে নেবে।
 
 config_version=5
 
@@ -27,6 +20,7 @@ config/icon="res://assets/icons/icon.svg"
 
 L10n="*res://scripts/l10n.gd"
 LanManager="*res://scripts/lan_manager.gd"
+GraphicsSettings="*res://scripts/graphics_settings.gd"
 
 [display]
 
@@ -35,11 +29,6 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation="landscape"
-
-[input_devices]
-
-pointing/emulate_touch_from_mouse=false
-pointing/emulate_mouse_from_touch=true
 
 [layer_names]
 
@@ -55,6 +44,8 @@ pointing/emulate_mouse_from_touch=true
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-anti_aliasing/quality/msaa_3d=2
 textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/size.mobile=1024
 environment/defaults/default_clear_color=Color(0.55, 0.75, 0.95, 1)
+anti_aliasing/quality/msaa_3d=2
