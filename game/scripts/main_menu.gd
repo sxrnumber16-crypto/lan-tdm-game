@@ -17,6 +17,7 @@ const TDM_SCENE := "res://scenes/tdm.tscn"
 @onready var practice_button: Button = $Center/VBox/PracticeButton
 @onready var tdm_button: Button = $Center/VBox/TdmButton
 @onready var language_button: Button = $LanguageButton
+@onready var graphics_button: Button = $GraphicsButton
 @onready var lan_panel: PanelContainer = $LanPanel
 @onready var lan_title_label: Label = $LanPanel/VBox/LanTitle
 @onready var ip_edit: LineEdit = $LanPanel/VBox/IpEdit
@@ -42,7 +43,9 @@ func _ready() -> void:
 	LanManager.connected_to_server.connect(_on_connected_to_server)
 	LanManager.connection_failed.connect(_on_connection_failed)
 	language_button.pressed.connect(_on_language_pressed)
+	graphics_button.pressed.connect(_on_graphics_pressed)
 	L10n.language_changed.connect(_apply_texts)
+	GraphicsSettings.quality_changed.connect(_apply_texts)
 	_apply_texts()
 	practice_button.grab_focus()
 	_show_menu()
@@ -55,6 +58,7 @@ func _apply_texts() -> void:
 	practice_button.text = L10n.t("practice")
 	tdm_button.text = L10n.t("team_deathmatch")
 	language_button.text = L10n.toggle_button_text()
+	graphics_button.text = "%s: %s" % [L10n.t("graphics"), L10n.t("graphics_balanced" if GraphicsSettings.is_balanced() else "graphics_high")]
 	lan_title_label.text = L10n.t("lan_title")
 	ip_edit.placeholder_text = L10n.t("ip_placeholder")
 	host_button.text = L10n.t("host_room")
@@ -67,6 +71,10 @@ func _apply_texts() -> void:
 
 func _on_language_pressed() -> void:
 	L10n.toggle_language()
+
+
+func _on_graphics_pressed() -> void:
+	GraphicsSettings.toggle_quality()
 
 
 func _show_menu() -> void:

@@ -334,13 +334,10 @@ func _update_weapon_view() -> void:
 		(child as Node3D).visible = child.name == current_node
 
 
-## বন্দুকের মডেলগুলোর রঙ একটু গাঢ় ধাতব করা (Kenney Blaster Kit-এর
-## উজ্জ্বল খেলনা-রঙ যেন সামরিক বন্দুকের মতো লাগে) — একবারই করা হয়।
-## তৈরি গানমেটাল ম্যাটেরিয়ালটাই (একই colormap টেক্সচার, গাঢ় রঙ)
-## প্রতিটা মডেল-অংশের ওপর বসানো হয়; সব অংশই এক-সারফেসের।
-const GUNMETAL_MATERIAL := preload("res://assets/models/guns/gunmetal_material.tres")
-
-
+## বন্দুকের মডেল (Quaternius Ultimate Gun Pack-এর OBJ, CC0) Blender
+## থেকে আসা — ওদের MTL রংগুলো linear মান, Godot সরাসরি নিলে প্রায়
+## কালো দেখায়। তাই প্রতিটা মডেল-অংশের প্রতিটা সারফেসের রং একবার
+## sRGB-তে বদলে ওভাররাইড হিসেবে বসানো হয়।
 func _prepare_view_models(view: Node3D) -> void:
 	var stack: Array[Node] = []
 	for c in view.get_children():
@@ -350,9 +347,14 @@ func _prepare_view_models(view: Node3D) -> void:
 		for c in node.get_children():
 			stack.append(c)
 		var mi := node as MeshInstance3D
-		if mi == null:
+		if mi == null or mi.mesh == null:
 			continue
-		mi.set_surface_override_material(0, GUNMETAL_MATERIAL)
+		for i in range(mi.mesh.get_surface_count()):
+			var m := mi.mesh.surface_get_material(i)
+			if m is StandardMaterial3D:
+				var dm := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
+				dm.albedo_color = dm.albedo_color.linear_to_srgb()
+				mi.set_surface_override_material(i, dm)
 
 
 func _play(player: AudioStreamPlayer3D) -> void:

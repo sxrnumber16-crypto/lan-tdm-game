@@ -63,6 +63,9 @@ const STRINGS := {
 		"weapon_smg": "SMG",
 		"weapon_shotgun": "Shotgun",
 		"weapon_sniper": "Sniper",
+		"graphics": "Graphics",
+		"graphics_high": "High",
+		"graphics_balanced": "Balanced",
 	},
 	"bn": {
 		"subtitle": "ফার্স্ট-পারসন শুটার — অফলাইন ল্যানে টিম ডেথম্যাচ",
@@ -108,6 +111,9 @@ const STRINGS := {
 		"weapon_smg": "এসএমজি",
 		"weapon_shotgun": "শটগান",
 		"weapon_sniper": "স্নাইপার",
+		"graphics": "গ্রাফিক্স",
+		"graphics_high": "উচ্চ",
+		"graphics_balanced": "সুষম",
 	},
 }
 
